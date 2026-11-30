@@ -41,3 +41,11 @@ class ApprovalQueueTests(TestCase):
         e = make_event()
         resp = self.client.get(reverse("admin:events_event_change", args=[e.pk]))
         self.assertEqual(resp.status_code, 200)
+
+    def test_when_filter(self):
+        make_event("Long ago", starts_at=harare(2020, 1, 1, 20, 0))
+        make_event("Far future", starts_at=harare(2099, 1, 1, 20, 0))
+        resp = self.client.get(self.url, {"when": "past"})
+        self.assertEqual([e.title for e in resp.context["cl"].result_list], ["Long ago"])
+        resp = self.client.get(self.url, {"when": "upcoming"})
+        self.assertEqual([e.title for e in resp.context["cl"].result_list], ["Far future"])

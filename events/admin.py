@@ -3,6 +3,7 @@ from django.db.models import Case, IntegerField, Value, When
 from django.utils import timezone
 from django.utils.html import format_html
 
+from . import timewindows as tw
 from .models import Category, City, Event, Organiser, Venue
 
 
@@ -58,12 +59,32 @@ class StatusFilter(admin.SimpleListFilter):
         return queryset.filter(status=self.value()) if self.value() else queryset
 
 
+class WhenFilter(admin.SimpleListFilter):
+    """Filter by the site's own time windows; works on any database."""
+
+    title = "when"
+    parameter_name = "when"
+
+    def lookups(self, request, model_admin):
+        return [("upcoming", "Upcoming"), ("past", "Past"), *tw.WINDOWS.items()]
+
+    def queryset(self, request, queryset):
+        value = self.value()
+        if value == "upcoming":
+            return queryset.upcoming()
+        if value == "past":
+            return queryset.exclude(pk__in=queryset.upcoming().values("pk"))
+        if value in tw.WINDOWS:
+            return queryset.during(value)
+        return queryset
+
+
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
     list_display = ["title", "starts_local", "city", "category", "price_label", "status_badge", "is_featured"]
-    list_filter = [StatusFilter, "city", "category", "is_featured"]
+    # No date_hierarchy: it needs MySQL time-zone tables, which hosts may not load.
+    list_filter = [StatusFilter, WhenFilter, "city", "category", "is_featured"]
     search_fields = ["title", "venue__name", "venue__area", "city__name", "organiser__name"]
-    date_hierarchy = "starts_at"
     autocomplete_fields = ["venue", "organiser"]
     readonly_fields = ["city", "approved_by", "approved_at", "created_at", "updated_at", "poster_preview"]
     actions = ["approve", "reject", "mark_cancelled"]
