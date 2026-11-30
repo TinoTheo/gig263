@@ -1,0 +1,13 @@
+{% if featured %}
+<a class="feat" href="{{ featured.get_absolute_url }}">
+  {% if featured.poster %}<img src="{{ featured.poster_large_url }}" alt="" width="800" height="500" fetchpriority="high">{% else %}<div style="aspect-ratio:16/10"></div>{% endif %}
+  <div class="over"><div class="label accent">{{ featured.category.name }} · Featured</div><h2>{{ featured.title }}</h2></div>
+</a>
+<div class="band label"><span>{{ featured.starts_at|date:"D j M" }}</span><span>{{ featured.venue.name }}</span><span>{{ featured.city.name }}</span></div>
+{% endif %}
+<div class="sec"><h2>{{ window_label }}</h2><span class="cnt label">{{ page.paginator.count }} event{{ page.paginator.count|pluralize }}</span></div>
+{% include "events/_rows.html" %}
+{% if not page.object_list %}
+<p class="empty">Nothing listed {% if state.q or state.category or state.city %}that matches{% else %}for {{ window_label|lower }} yet{% endif %}.<br>
+{% if state.when != "festive" %}<a class="label" href="?when=festive">See the festive season →</a>{% else %}<a class="label" href="{% url 'events:submit' %}">List an event →</a>{% endif %}</p>
+{% endif %}

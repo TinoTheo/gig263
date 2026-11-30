@@ -1,0 +1,15 @@
+{% for e in page.object_list %}
+<a class="row" href="{{ e.get_absolute_url }}">
+  <div class="date label"><span class="wd">{{ e.starts_at|date:"D" }}</span><span class="dd">{{ e.starts_at|date:"j" }}</span><span class="mo">{{ e.starts_at|date:"M" }}</span></div>
+  <div>
+    <h3>{{ e.title }}</h3>
+    <div class="m1 label">{{ e.category.name }} · {{ e.starts_at|date:"H:i" }}</div>
+    <div class="m2">{{ e.venue.name }}{% if e.venue.area %}, {{ e.venue.area }}{% endif %} · {{ e.city.name }} · <b>{{ e.price_label }}</b></div>
+  </div>
+  {% if e.poster %}<div class="thumb"><img src="{{ e.poster_thumb_url }}" alt="" width="88" height="110" loading="lazy" decoding="async"></div>
+  {% else %}<div class="thumb none">{{ e.category.name }}</div>{% endif %}
+</a>
+{% endfor %}
+{% if next_url %}
+<div class="more"><a class="btn sm" href="{{ next_url }}" hx-get="{{ next_url }}" hx-target="closest .more" hx-swap="outerHTML">More events</a></div>
+{% endif %}

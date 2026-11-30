@@ -1,0 +1,10 @@
+{% url 'events:feed' as home_url %}
+<nav class="tb" aria-label="Main">
+  <ul>
+    <li><a href="{{ home_url }}" aria-label="Home" title="Home"{% if nav == "home" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3.5 10.2 12 3.5l8.5 6.7V20.5h-5.5v-6h-6v6H3.5z"/></svg></a></li>
+    <li><a href="{{ home_url }}?focus=search#q" aria-label="Search" title="Search"{% if nav == "search" %} aria-current="page"{% endif %} data-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.8 4.8"/></svg></a></li>
+    <li><a class="plus" href="{% url 'events:submit' %}" aria-label="List your event" title="List your event"{% if nav == "add" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="3.5" y="3.5" width="17" height="17"/><path d="M12 8v8M8 12h8" {% if nav == "add" %}style="stroke:var(--ink)"{% endif %}/></svg></a></li>
+    <li><a href="{{ home_url }}?when=tonight" aria-label="Tonight" title="Tonight"{% if nav == "tonight" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/></svg></a></li>
+    <li><a href="{% url 'events:cities' %}" aria-label="Cities" title="Cities"{% if nav == "cities" %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M12 21s-7-6.1-7-11.2a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"{% if nav == "cities" %} style="fill:var(--ink)"{% endif %}/></svg></a></li>
+  </ul>
+</nav>

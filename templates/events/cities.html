@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Cities · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<h1 class="page-h">Cities<em>near you.</em></h1>
+{% for r in rows %}
+<a class="city-row" href="{% url 'events:city' r.city.slug %}"><span>{{ r.city.name }}</span><span class="label">{{ r.count }} upcoming →</span></a>
+{% empty %}<p class="empty">No cities yet.</p>{% endfor %}
+{% endblock %}

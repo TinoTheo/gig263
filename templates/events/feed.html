@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{% if city %}What's on in {{ city.name }}{% else %}What's on{% endif %} {{ window_label|lower }} · {{ SITE_NAME }}{% endblock %}
+{% block meta %}<meta property="og:type" content="website">
+<meta property="og:title" content="{% if city %}What's on in {{ city.name }}{% else %}What's on in Zimbabwe{% endif %} · {{ SITE_NAME }}">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{% if city %}{{ city.name }}{% else %}What's on{% endif %}<em>{{ headline }}</em></h1>
+</section>
+<nav class="tabs label" aria-label="When">
+  {% for t in tabs %}<a href="{{ t.url }}"{% if t.active %} aria-current="page"{% endif %}>{{ t.label }}</a>{% endfor %}
+</nav>
+<form class="filters" method="get" action="" role="search"
+      hx-get="{{ request.path }}" hx-target="#results" hx-push-url="true" hx-trigger="change, input from:#q delay:400ms, submit">
+  <input type="hidden" name="when" value="{{ state.when }}">
+  {% if not city %}
+  <label class="sr-only" for="city">City</label>
+  <select class="sel" id="city" name="city">
+    <option value="">All cities</option>
+    {% for c in cities %}<option value="{{ c.slug }}"{% if c.slug == state.city %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+  </select>
+  {% endif %}
+  <label class="sr-only" for="category">Category</label>
+  <select class="sel" id="category" name="category"{% if city %} style="grid-column:1/-1"{% endif %}>
+    <option value="">All categories</option>
+    {% for c in categories %}<option value="{{ c.slug }}"{% if c.slug == state.category %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+  </select>
+  <div class="search">
+    <label class="sr-only" for="q">Search</label>
+    <input class="inp" id="q" name="q" type="search" value="{{ state.q }}" placeholder="Search events, venues, areas" autocomplete="off"{% if focus_search %} autofocus{% endif %}>
+    <noscript><button class="btn sm" type="submit">Go</button></noscript>
+  </div>
+</form>
+<div id="results" class="results">{% include "events/_results.html" %}</div>
+<footer class="foot"><span class="logo">{% include "partials/logo.html" %}</span>Live events across Zimbabwe. Organisers: <a class="accent" href="{% url 'events:submit' %}">list your event free</a>.</footer>
+{% endblock %}

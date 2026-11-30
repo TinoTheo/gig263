@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Thanks · {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<h1 class="page-h">Got it.<em>Thank you.</em></h1>
+<div class="thanks">
+  <p class="lead" style="padding:0">Your event is waiting for a quick check. Here's what happens next:</p>
+  <ol>
+    <li>We review it, usually the same day.</li>
+    <li>If anything's unclear, we'll message you on WhatsApp.</li>
+    <li>Once approved, it appears on the site and you can share the link.</li>
+  </ol>
+  <p style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn pri" href="{% url 'events:submit' %}">List another event</a><a class="btn" href="{% url 'events:feed' %}">See what's on</a></p>
+</div>
+{% endblock %}

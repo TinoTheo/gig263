@@ -18,6 +18,14 @@ WINDOWS = {
     FESTIVE: "Festive season",
     NYE: "New Year's Eve",
 }
+# The italic second line of the feed headline: "What's on / this weekend."
+HEADLINES = {
+    TONIGHT: "tonight.",
+    WEEKEND: "this weekend.",
+    WEEK: "this week.",
+    FESTIVE: "this festive.",
+    NYE: "on NYE.",
+}
 DEFAULT = WEEK
 
 # Nights out run past midnight: a "day" ends at 06:00 the next morning.
