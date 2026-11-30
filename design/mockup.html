@@ -22,8 +22,17 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .col{display:flex;flex-direction:column;gap:14px;width:390px;max-width:100%}
 .cap{font:700 11px/1.3 var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--bone-3)}
 .cap b{color:var(--ember);font-weight:700}
-.phone{background:var(--ink);border:1px solid #2a2a28;border-radius:36px;height:820px;overflow:hidden;position:relative;box-shadow:0 0 0 8px #141413}
-.screen{height:100%;overflow-y:auto;scrollbar-width:none}
+.phone{background:var(--ink);border:1px solid #2a2a28;border-radius:36px;height:820px;overflow:hidden;position:relative;box-shadow:0 0 0 8px #141413;display:flex;flex-direction:column}
+.screen{flex:1;overflow-y:auto;scrollbar-width:none}
+/* bottom tab bar, Instagram-style: icons only, active = filled */
+.tb{flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--ink);padding-bottom:18px}
+.tb a{display:flex;align-items:center;justify-content:center;height:52px;color:var(--bone-2)}
+.tb a:hover{color:var(--bone)}
+.tb a[aria-current]{color:var(--bone)}
+.tb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.tb a[aria-current] svg .f{fill:currentColor}
+.tb a[aria-current] svg{stroke-width:2.2}
+.tb .plus svg{width:28px;height:28px}
 .screen::-webkit-scrollbar{display:none}
 .status{display:flex;justify-content:space-between;padding:14px 26px 6px;font:600 13px var(--t)}
 /* header */
@@ -119,7 +128,7 @@ textarea.inp{height:88px;padding:10px 12px;resize:vertical}
 
 <header class="intro">
   <h1>Gig263, <em>as specified.</em></h1>
-  <p>A static mock-up of <code>design/SPEC.md</code>: the feed, an event page and the submit form, at phone size. The tabs, city filter and share button work so you can feel them. Every event and poster here is a made-up sample.</p>
+  <p>A static mock-up of <code>design/SPEC.md</code>: the feed, an event page and the submit form, at phone size, with an Instagram-style tab bar at the bottom: Home, Search, List your event, Tonight, Cities. The time tabs, filters, tab bar and share button work so you can feel them. Every event and poster here is a made-up sample.</p>
 </header>
 
 <main class="stage">
@@ -127,7 +136,7 @@ textarea.inp{height:88px;padding:10px 12px;resize:vertical}
     <div class="cap"><b>01</b> · Feed · <code>/</code></div>
     <div class="phone"><div class="screen" id="feed">
       <div class="status"><span>21:04</span><span>4G ▮▮▮</span></div>
-      <div class="hd"><a class="logo" href="#">Gig<i>263</i></a><a class="lnk" href="#">List your event ↗</a></div>
+      <div class="hd"><a class="logo" href="#">Gig<i>263</i></a><span class="lnk" style="color:var(--bone-3)">Zimbabwe</span></div>
       <div class="hero"><h2>What's on<em id="heroWord">this weekend.</em></h2></div>
       <nav class="tabs" id="tabs" aria-label="When"></nav>
       <div class="filters">
@@ -141,7 +150,7 @@ textarea.inp{height:88px;padding:10px 12px;resize:vertical}
       <div class="sec"><h4 id="secTitle">This weekend</h4><span class="cnt" id="cnt"></span></div>
       <div class="list" id="list"></div>
       <footer class="foot"><span class="logo">Gig<i style="font-style:normal;color:var(--ember)">263</i></span>Live events across Zimbabwe. Organisers: list your event free.</footer>
-    </div></div>
+    </div><nav class="tb" data-on="home" aria-label="Main"></nav></div>
   </section>
 
   <section class="col" aria-label="Event page">
@@ -167,7 +176,7 @@ textarea.inp{height:88px;padding:10px 12px;resize:vertical}
       <div class="desc"><p>A full day in the open air: six live acts from midday, DJs after dark, food trucks and a family zone until 6pm.</p><p>Gates open at 11:00. No re-entry after 20:00. Bring cash for the food stalls; card at the bar.</p></div>
       <div class="org"><span>Listed by <b>Sample Promotions</b></span><span>Verified ✓</span></div>
       <div style="height:28px"></div>
-    </div></div>
+    </div><nav class="tb" data-on="" aria-label="Main"></nav></div>
   </section>
 
   <section class="col" aria-label="Submit form">
@@ -195,7 +204,7 @@ textarea.inp{height:88px;padding:10px 12px;resize:vertical}
         <button class="btn pri go" type="submit">Send for approval <span>→</span></button>
         <p class="note" id="sent">Sample form: nothing is sent.</p>
       </form>
-    </div></div>
+    </div><nav class="tb" data-on="add" aria-label="Main"></nav></div>
   </section>
 </main>
 
@@ -244,6 +253,22 @@ $("featArt").innerHTML=poster(3,"Homecoming Field Day",false);
 $("evArt").innerHTML=poster(3,"Homecoming Field Day",false);
 $("share").addEventListener("click",()=>{$("toast").hidden=false});
 $("form").addEventListener("submit",ev=>{ev.preventDefault();$("sent").textContent="In the real app you’d now see “Thanks, we’ll check it and WhatsApp you once it’s live.” (Sample: nothing sent.)"});
+const I={
+ home:['Home','<path class="f" d="M3.5 10.2 12 3.5l8.5 6.7V20.5h-5.5v-6h-6v6H3.5z"/>'],
+ search:['Search','<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.8 4.8"/>'],
+ add:['List your event','<rect x="3.5" y="3.5" width="17" height="17"/><path d="M12 8v8M8 12h8"/>'],
+ tonight:['Tonight','<path class="f" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/>'],
+ cities:['Cities','<path class="f" d="M12 21s-7-6.1-7-11.2a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4" style="fill:var(--ink)"/>']};
+document.querySelectorAll(".tb").forEach(n=>{n.innerHTML=Object.entries(I).map(([k,[l,svg]])=>`<a href="#" data-nav="${k}" aria-label="${l}" title="${l}"${k==n.dataset.on?' aria-current="page"':""}${k=="add"?' class="plus"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></a>`).join("")});
+document.addEventListener("click",ev=>{const a=ev.target.closest("[data-nav]");if(!a)return;ev.preventDefault();const k=a.dataset.nav,nav=a.parentNode,feed=nav.parentNode.querySelector("#feed");
+ nav.querySelectorAll("a").forEach(x=>x.toggleAttribute("aria-current",x==a));
+ if(!feed)return;
+ if(k=="home"){when="weekend";tabs();render();feed.scrollTo({top:0,behavior:"smooth"})}
+ if(k=="tonight"){when="tonight";tabs();render();feed.scrollTo({top:$("secTitle").offsetTop-60,behavior:"smooth"})}
+ if(k=="search"){feed.scrollTo({top:$("q").offsetTop-120,behavior:"smooth"});$("q").focus({preventScroll:true})}
+ if(k=="cities"){feed.scrollTo({top:$("city").offsetTop-120,behavior:"smooth"});$("city").focus({preventScroll:true})}
+ if(k=="add")document.querySelector('[aria-label="Submit form"]').scrollIntoView({behavior:"smooth"});
+});
 tabs();render();
 }
 </script>

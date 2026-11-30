@@ -30,7 +30,8 @@ Related to **Closr**, Trai's wider "find what's nearby" platform. Keep a clean `
 | 2026-11-30 | Hosting target for December: **PythonAnywhere free** (always on, no card). Its free plan blocks outbound non-HTTP connections, so the DB there is its own MySQL; an external Postgres (e.g. Supabase) needs a different host. Code must run on **MySQL and Postgres** — no DB-specific features. Dev default is SQLite. |
 | 2026-11-30 | Stack: Django 5.2 LTS, server-rendered templates + HTMX (vendored, no CDN), plain CSS with design tokens (no Tailwind). Anonymous organiser submissions with private WhatsApp number; admin approval is the gate. |
 | 2026-11-30 | Data model changes approved: `city` denormalised onto Event (set from venue on save); `price_min_usd` nullable (null = "Price TBC", 0 = "Free"); slug = title + date; "Tonight" = now → 06:00 next morning Harare time, plus events in progress; `approved_by` → User; organisers matched by WhatsApp number. |
-| 2026-11-30 | Design reference captured from dzokafest.com into `design/reference/`. Spec in `design/SPEC.md` — **awaiting Trai's approval before any UI is styled.** |
+| 2026-11-30 | Design reference captured from dzokafest.com into `design/reference/`. Spec in `design/SPEC.md`. |
+| 2026-11-30 | Spec and mock-up (`design/mockup.html`) **approved**. Colour palette to be revisited later, so keep every colour in tokens. Navigation: Instagram-style bottom tab bar, icons only (Home · Search · List your event · Tonight · Cities). Adds a `/c/` cities index page. |
 
 ---
 
@@ -49,6 +50,7 @@ Out of scope for v1: ticket sales/payments, attendee accounts, reviews, native a
 |---|---|
 | `/` | Feed: time tabs, city and category filters, search. Featured at top |
 | `/e/<slug>/` | Event page |
+| `/c/` | Cities index (tab bar) |
 | `/c/<city>/` | City feed |
 | `/submit/` | Organiser submission form |
 | `/submit/thanks/` | Confirmation |
@@ -57,7 +59,7 @@ Out of scope for v1: ticket sales/payments, attendee accounts, reviews, native a
 
 ## Design principles
 
-See `design/SPEC.md` (once approved). Until then: dark-first and image-led; restraint, with no gradient blobs, pill-chip overload, emoji or generic SaaS cards; strong type for titles and dates; mobile first on patchy data (light pages, lazy images, first screen with no JS); allow pinch-zoom, 44px tap targets, visible focus. The first prototype (white page, red hero band, rounded chips, yellow ticket-stub dates) was rejected as cliché. Don't repeat it.
+See `design/SPEC.md` (approved). In short: dark-first and image-led; restraint, with no gradient blobs, pill-chip overload, emoji or generic SaaS cards; strong type for titles and dates; mobile first on patchy data (light pages, lazy images, first screen with no JS); allow pinch-zoom, 44px tap targets, visible focus. The first prototype (white page, red hero band, rounded chips, yellow ticket-stub dates) was rejected as cliché. Don't repeat it.
 
 ## Definition of done for v1
 

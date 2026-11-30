@@ -1,4 +1,6 @@
-# Design spec — DRAFT, awaiting Trai's approval
+# Design spec
+
+**Status:** approved by Trai on 2026-11-30, with two changes: the colour palette will be revisited later (the tokens below are provisional), and navigation uses an Instagram-style bottom tab bar. Mock-up: `design/mockup.html`.
 
 Reference: dzokafest.com, captured 2026-11-30 into `design/reference/`. The site's own photos were blocked in that capture, so the screenshots show layout, type and colour but not imagery.
 
@@ -70,7 +72,16 @@ There is no light theme for v1. The product is dark-first by design.
 
 ## Components
 
-**Header.** The wordmark (Anton, uppercase) is on the left and the Submit link on the right. It's sticky, `--ink` at 92% opacity with a hairline bottom border.
+**Header.** The wordmark (Anton, uppercase) is on the left. Inner pages put a "← back" link on the left and the wordmark on the right. It's sticky, `--ink` at 92% opacity with a hairline bottom border. Main navigation lives in the tab bar, not the header.
+
+**Bottom tab bar** (Instagram style, on every public page):
+- Fixed to the bottom of the screen, `--ink` background, hairline top border, padded by `env(safe-area-inset-bottom)` for phones with a home indicator.
+- Five equal slots, **icons only** (no text labels), each at least 44px tall: Home `/` · Search · **List your event** `/submit/` (a square "+") · Tonight `/?when=tonight` · Cities `/c/`.
+- 26px line icons in inline SVG, 1.8px stroke, square or rounded joins to match. Inactive icons use `--bone-2`. The current page's icon turns `--bone` and becomes **filled**, as Instagram does. No ember in the bar, so posters stay the loudest thing.
+- Each link has an `aria-label` and `title`, and the current one has `aria-current="page"`.
+- Plain links, so the bar works without JS. Search goes to `/?focus=search`, which puts the cursor in the search box; with JS it just scrolls there and focuses it.
+- Cities goes to a simple `/c/` page listing the active cities.
+- Pages add bottom padding equal to the bar's height, so it never covers content.
 
 **Time tabs.** Tonight · Weekend · 7 days · Festive · NYE. These are uppercase tracked labels in a horizontal scroll row, each with a 44px tap height. The active tab gets cream text and a 2px ember underline; inactive tabs use `--bone-3`. They are plain links (`?when=tonight`), so they work without JS; HTMX swaps the list when JS is available.
 
