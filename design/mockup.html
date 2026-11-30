@@ -1,0 +1,249 @@
+<title>Gig263 design mock-up</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: night out in Harare, quiet interface, loud posters
+   IDEA a festival poster wall read on a phone at 9pm
+   PICTURE the three key screens (feed, event, submit) as real phone frames
+   COLOUR ink #0A0A09, bone #F4EDE0, ember #FF6B2C; posters carry the rest
+   TYPE Anton display + Instrument Serif italic accent + Instrument Sans
+   LAYOUT laptop: three phones in a row; phone: one screen after another */
+:root{color-scheme:dark;--ink:#0A0A09;--ink-2:#0E1512;--line:rgb(244 237 224/.14);--bone:#F4EDE0;--bone-2:rgb(244 237 224/.72);--bone-3:rgb(244 237 224/.6);--ember:#FF6B2C;--focus:#FFD8C2;--d:"Anton","Arial Narrow",sans-serif;--s:"Instrument Serif",Georgia,serif;--t:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#050505;color:var(--bone);font:16px/1.5 var(--t);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.intro{padding-block:40px 8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+.intro h1{font:400 clamp(32px,5vw,52px)/1.05 var(--d);text-transform:uppercase;margin:0}
+.intro h1 em{font:italic 400 1.05em var(--s);text-transform:none;color:var(--ember)}
+.intro p{color:var(--bone-2);max-width:66ch;margin:12px 0 0}
+.stage{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;padding-block:32px 64px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.col{display:flex;flex-direction:column;gap:14px;width:390px;max-width:100%}
+.cap{font:700 11px/1.3 var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--bone-3)}
+.cap b{color:var(--ember);font-weight:700}
+.phone{background:var(--ink);border:1px solid #2a2a28;border-radius:36px;height:820px;overflow:hidden;position:relative;box-shadow:0 0 0 8px #141413}
+.screen{height:100%;overflow-y:auto;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.status{display:flex;justify-content:space-between;padding:14px 26px 6px;font:600 13px var(--t)}
+/* header */
+.hd{position:sticky;top:0;z-index:3;background:rgb(10 10 9/.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:56px}
+.logo{font:400 26px/1 var(--d);letter-spacing:.01em;text-transform:uppercase}
+.logo i{font-style:normal;color:var(--ember)}
+.lnk{font:800 11px var(--t);letter-spacing:.12em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+/* feed hero */
+.hero{padding:22px 16px 8px}
+.hero h2{font:400 64px/.92 var(--d);text-transform:uppercase;margin:0;letter-spacing:-.005em}
+.hero h2 em{display:block;font:italic 400 60px/1 var(--s);text-transform:none;color:var(--ember);letter-spacing:-.02em}
+.tabs{display:flex;gap:22px;overflow-x:auto;padding:0 16px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs a{flex:none;font:800 11px var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--bone-3);white-space:nowrap;min-height:46px;display:flex;align-items:center;border-bottom:2px solid transparent}
+.tabs a[aria-current]{color:var(--bone);border-color:var(--ember)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px}
+.sel,.inp{appearance:none;background:transparent;color:var(--bone);border:1px solid var(--line);border-radius:0;font:500 15px var(--t);height:44px;padding:0 12px;width:100%}
+.sel{background-image:linear-gradient(45deg,transparent 50%,var(--bone-2) 50%),linear-gradient(135deg,var(--bone-2) 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px;background-repeat:no-repeat}
+.sel option{background:var(--ink)}
+.search{grid-column:1/-1}
+.inp::placeholder{color:var(--bone-3)}
+/* featured */
+.feat{position:relative;display:block;margin-top:4px}
+.feat .art{aspect-ratio:5/4;width:100%}
+.feat .over{position:absolute;inset:auto 0 0;padding:80px 16px 18px;background:linear-gradient(transparent,rgb(10 10 9/.95))}
+.lab{font:800 11px var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--ember)}
+.feat h3{font:400 52px/.92 var(--d);text-transform:uppercase;margin:6px 0 0}
+.feat h3 em{font:italic 400 .95em var(--s);text-transform:none;color:var(--ember)}
+.band{background:var(--ember);color:var(--ink);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:11px 16px;font:800 10.5px var(--t);letter-spacing:.12em;text-transform:uppercase}
+.band span::before{content:"◆";margin-right:12px;font-size:8px;vertical-align:1px}
+.band span:first-child::before{content:none}
+/* rows */
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:26px 16px 10px}
+.sec h4{margin:0;font:italic 400 28px/1 var(--s)}
+.sec .cnt{font:800 11px var(--t);letter-spacing:.12em;color:var(--bone-3);text-transform:uppercase}
+.row{display:grid;grid-template-columns:48px minmax(0,1fr) 88px;gap:14px;padding:16px;border-top:1px solid var(--line);align-items:start}
+.row:hover{background:var(--ink-2)}
+.date{text-align:center;line-height:1}
+.date .wd,.date .mo{display:block;font:800 10.5px var(--t);letter-spacing:.12em;text-transform:uppercase}
+.date .wd{color:var(--ember)}
+.date .dd{display:block;font:400 40px/1 var(--d);margin:4px 0 3px}
+.row h5{margin:0;font:400 24px/1.02 var(--d);text-transform:uppercase;letter-spacing:.005em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta1{font:800 10.5px var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--bone-3);margin-top:8px}
+.meta2{font-size:14px;color:var(--bone-2);margin-top:3px;line-height:1.4}
+.meta2 b{color:var(--bone);font-weight:600;white-space:nowrap}
+.thumb{aspect-ratio:4/5;width:88px;overflow:hidden}
+.art svg{display:block;width:100%;height:100%}
+.empty{padding:28px 16px;border-top:1px solid var(--line);font:italic 400 22px/1.3 var(--s);color:var(--bone-2)}
+.empty a{font:800 11px var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--ember);display:inline-flex;min-height:44px;align-items:center;font-style:normal}
+.foot{padding:28px 16px 40px;border-top:1px solid var(--line);color:var(--bone-3);font-size:13px}
+.foot .logo{font-size:20px;color:var(--bone);display:block;margin-bottom:6px}
+/* event page */
+.ev .art{aspect-ratio:4/5}
+.evb{padding:20px 16px 8px}
+.evb h2{font:400 54px/.92 var(--d);text-transform:uppercase;margin:8px 0 0}
+.evb h2 em{font:italic 400 .95em var(--s);text-transform:none;color:var(--ember)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:20px 16px 0}
+.grid3>div{padding:12px 10px 14px;border-left:1px solid var(--line)}
+.grid3>div:first-child{border-left:0;padding-left:0}
+.grid3 .k{font:800 10px var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--bone-3)}
+.grid3 .v{font:600 14px/1.3 var(--t);margin-top:6px}
+.grid3 .v small{display:block;font-weight:400;color:var(--bone-2);font-size:13px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:20px 16px 4px}
+.btn{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 18px;font:800 12px var(--t);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--bone);background:transparent;color:var(--bone);cursor:pointer}
+.btn.pri{background:var(--ember);border-color:var(--ember);color:var(--ink)}
+.btn.half{grid-column:auto}
+.btn:hover{background:var(--bone);color:var(--ink)}
+.btn.pri:hover{background:var(--focus);border-color:var(--focus)}
+.desc{padding:22px 16px 8px;color:var(--bone-2);font-size:16px}
+.desc p{margin:0 0 12px}
+.org{margin:8px 16px 0;padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--bone-2)}
+.org b{color:var(--bone);font-weight:600}
+.toast{position:sticky;bottom:12px;margin:12px 16px 0;background:var(--bone);color:var(--ink);padding:12px 14px;font:600 14px var(--t)}
+/* submit */
+.sub h2{font:400 56px/.92 var(--d);text-transform:uppercase;margin:0;padding:22px 16px 4px}
+.sub h2 em{font:italic 400 .95em var(--s);text-transform:none;color:var(--ember);display:block}
+.sub .lead{padding:6px 16px 0;color:var(--bone-2);margin:0}
+.fs{border:0;margin:0;padding:22px 16px 4px}
+.fs legend{float:left;width:100%;font:800 11px var(--t);letter-spacing:.12em;text-transform:uppercase;color:var(--ember);padding:0;margin-bottom:6px;display:flex;gap:10px}
+.fs legend+*{clear:both}
+.fs legend span{color:var(--bone-3)}
+.f{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.f label{font:600 14px var(--t)}
+.f label small{font-weight:400;color:var(--bone-3)}
+.f .hint{font-size:13px;color:var(--bone-3)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drop{border:1px dashed var(--bone-3);height:88px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--bone-2);font-size:14px}
+textarea.inp{height:88px;padding:10px 12px;resize:vertical}
+.go{margin:24px 16px 32px;width:calc(100% - 32px);height:56px;font-size:13px}
+.note{padding:0 16px 32px;font-size:13px;color:var(--bone-3)}
+@media(max-width:600px){.stage{gap:28px}.phone{height:760px;border-radius:24px}}
+@media(prefers-reduced-motion:no-preference){.list{transition:opacity .12s}}
+</style>
+
+<header class="intro">
+  <h1>Gig263, <em>as specified.</em></h1>
+  <p>A static mock-up of <code>design/SPEC.md</code>: the feed, an event page and the submit form, at phone size. The tabs, city filter and share button work so you can feel them. Every event and poster here is a made-up sample.</p>
+</header>
+
+<main class="stage">
+  <section class="col" aria-label="Feed">
+    <div class="cap"><b>01</b> · Feed · <code>/</code></div>
+    <div class="phone"><div class="screen" id="feed">
+      <div class="status"><span>21:04</span><span>4G ▮▮▮</span></div>
+      <div class="hd"><a class="logo" href="#">Gig<i>263</i></a><a class="lnk" href="#">List your event ↗</a></div>
+      <div class="hero"><h2>What's on<em id="heroWord">this weekend.</em></h2></div>
+      <nav class="tabs" id="tabs" aria-label="When"></nav>
+      <div class="filters">
+        <select class="sel" id="city" aria-label="City"><option value="">All cities</option><option>Harare</option><option>Bulawayo</option><option>Victoria Falls</option><option>Mutare</option></select>
+        <select class="sel" id="cat" aria-label="Category"><option value="">All categories</option><option>Music</option><option>Club nights</option><option>Festivals</option><option>Comedy</option><option>Food &amp; braai</option><option>Family</option><option>Arts</option></select>
+        <input class="inp search" id="q" type="search" placeholder="Search events, venues, areas" aria-label="Search">
+      </div>
+      <a class="feat" href="#event"><div class="art" id="featArt"></div>
+        <div class="over"><div class="lab">Festival · Featured</div><h3>Homecoming <em>field day</em></h3></div></a>
+      <div class="band"><span>Sat 19 Dec</span><span>Example Gardens</span><span>Harare</span></div>
+      <div class="sec"><h4 id="secTitle">This weekend</h4><span class="cnt" id="cnt"></span></div>
+      <div class="list" id="list"></div>
+      <footer class="foot"><span class="logo">Gig<i style="font-style:normal;color:var(--ember)">263</i></span>Live events across Zimbabwe. Organisers: list your event free.</footer>
+    </div></div>
+  </section>
+
+  <section class="col" aria-label="Event page">
+    <div class="cap"><b>02</b> · Event page · <code>/e/&lt;slug&gt;/</code></div>
+    <div class="phone"><div class="screen ev">
+      <div class="status"><span>21:04</span><span>4G ▮▮▮</span></div>
+      <div class="hd"><a class="lnk" href="#">← All events</a><a class="logo" href="#">Gig<i>263</i></a></div>
+      <div class="art" id="evArt"></div>
+      <div class="band"><span>Sat 19 Dec</span><span>11:00–23:00</span><span>Harare</span></div>
+      <div class="evb"><div class="lab">Festivals</div><h2>Homecoming <em>field day</em></h2></div>
+      <div class="grid3">
+        <div><div class="k">When</div><div class="v">Sat 19 Dec<small>11:00 – 23:00</small></div></div>
+        <div><div class="k">Where</div><div class="v">Example Gardens<small>Borrowdale, Harare</small></div></div>
+        <div><div class="k">Entry</div><div class="v">US$20<small>VIP US$60</small></div></div>
+      </div>
+      <div class="acts">
+        <button class="btn pri" id="share" type="button">Share on WhatsApp <span>↗</span></button>
+        <a class="btn" href="#">Get tickets <span>↗</span></a>
+        <a class="btn half" href="#">Directions <span>↗</span></a>
+        <a class="btn half" href="#">Calendar <span>+</span></a>
+      </div>
+      <div class="toast" id="toast" hidden>Opens WhatsApp with: “Homecoming Field Day · Sat 19 Dec, 11:00 · Example Gardens, Harare” and the link.</div>
+      <div class="desc"><p>A full day in the open air: six live acts from midday, DJs after dark, food trucks and a family zone until 6pm.</p><p>Gates open at 11:00. No re-entry after 20:00. Bring cash for the food stalls; card at the bar.</p></div>
+      <div class="org"><span>Listed by <b>Sample Promotions</b></span><span>Verified ✓</span></div>
+      <div style="height:28px"></div>
+    </div></div>
+  </section>
+
+  <section class="col" aria-label="Submit form">
+    <div class="cap"><b>03</b> · Submit · <code>/submit/</code></div>
+    <div class="phone"><div class="screen sub">
+      <div class="status"><span>21:04</span><span>4G ▮▮▮</span></div>
+      <div class="hd"><a class="lnk" href="#">← Events</a><a class="logo" href="#">Gig<i>263</i></a></div>
+      <h2>List your event<em>for free.</em></h2>
+      <p class="lead">Two minutes. We check every listing and it goes live once approved, usually the same day.</p>
+      <form id="form">
+        <fieldset class="fs"><legend>01 <span>· The event</span></legend>
+          <div class="f"><label for="t">Event name</label><input class="inp" id="t" value="Sungura Revival Night"></div>
+          <div class="f"><label for="c">Category</label><select class="sel" id="c"><option>Music</option><option>Club nights</option><option>Festivals</option></select></div>
+          <div class="two"><div class="f"><label for="d">Date</label><input class="inp" id="d" type="date" value="2026-12-17"></div><div class="f"><label for="tm">Starts</label><input class="inp" id="tm" type="time" value="20:00"></div></div>
+          <div class="f"><label>Poster <small>(optional)</small></label><div class="drop">↑ Add a photo of your poster</div></div>
+        </fieldset>
+        <fieldset class="fs"><legend>02 <span>· Where</span></legend>
+          <div class="f"><label for="v">Venue</label><input class="inp" id="v" value="Sample Hall"></div>
+          <div class="two"><div class="f"><label for="a">Area</label><input class="inp" id="a" value="Avondale"></div><div class="f"><label for="ct">City</label><select class="sel" id="ct"><option>Harare</option><option>Bulawayo</option></select></div></div>
+          <div class="f"><label for="p">Entry, US$ <small>(0 if free)</small></label><input class="inp" id="p" inputmode="decimal" value="12"></div>
+        </fieldset>
+        <fieldset class="fs"><legend>03 <span>· You</span></legend>
+          <div class="f"><label for="w">Your WhatsApp number</label><input class="inp" id="w" type="tel" value="077 555 0123"><span class="hint">Only our team sees this, to confirm details.</span></div>
+        </fieldset>
+        <button class="btn pri go" type="submit">Send for approval <span>→</span></button>
+        <p class="note" id="sent">Sample form: nothing is sent.</p>
+      </form>
+    </div></div>
+  </section>
+</main>
+
+<script>
+{
+const P=[["#1d3b2a","#e8c547","ring"],["#3b0f2e","#ff9fd2","bars"],["#0b2a4a","#7fd1ff","wave"],["#4a1a06","#ffb26b","sun"],["#151515","#f4ede0","grid"],["#2c1d4f","#c9b6ff","ring"],["#08332f","#5ff2c6","bars"],["#3a2a05","#ffd84a","sun"]];
+function poster(i,title,big){const[bg,fg,kind]=P[i%P.length];let s=i*7919+13;const r=()=>(s=s*16807%2147483647)/2147483647;let g="";
+ if(kind=="ring")for(let k=0;k<7;k++)g+=`<circle cx="${60+r()*80}" cy="${70+r()*60}" r="${18+k*14}" fill="none" stroke="${fg}" stroke-opacity="${.9-k*.11}" stroke-width="${3+r()*5}"/>`;
+ if(kind=="bars")for(let k=0;k<14;k++)g+=`<rect x="${k*15}" y="${120-r()*90}" width="10" height="200" fill="${fg}" fill-opacity="${.35+r()*.6}"/>`;
+ if(kind=="wave")for(let k=0;k<9;k++)g+=`<path d="M0 ${60+k*16} q50 ${-30+r()*20} 100 0 t100 0" fill="none" stroke="${fg}" stroke-width="3" stroke-opacity="${.3+k*.08}"/>`;
+ if(kind=="sun"){g+=`<circle cx="100" cy="112" r="56" fill="${fg}"/>`;for(let k=0;k<6;k++)g+=`<rect x="0" y="${118+k*12}" width="200" height="5" fill="${bg}"/>`}
+ if(kind=="grid")for(let x=0;x<8;x++)for(let y=0;y<10;y++)if(r()>.45)g+=`<rect x="${x*25+4}" y="${y*25+4}" width="17" height="17" fill="${fg}" fill-opacity="${.25+r()*.75}"/>`;
+ const words=title.toUpperCase().split(" ");const lines=[];let cur="";words.forEach(w=>{if((cur+" "+w).trim().length>11){lines.push(cur.trim());cur=w}else cur+=" "+w});lines.push(cur.trim());
+ const txt=big?lines.slice(0,3).map((l,k)=>`<text x="12" y="${178+k*0}" dy="${(k-lines.slice(0,3).length+1)*22}" font-family="Anton,sans-serif" font-size="24" fill="${fg}">${l}</text>`).join(""):"";
+ return `<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample poster"><rect width="200" height="250" fill="${bg}"/>${g}${txt}<text x="12" y="236" font-family="Instrument Sans,sans-serif" font-weight="700" font-size="8" letter-spacing="1.5" fill="${fg}" fill-opacity=".8">SAMPLE POSTER</text></svg>`}
+
+const E=[
+ ["tonight","Sat","19","Dec","Homecoming Field Day","Festivals","11:00","Example Gardens, Borrowdale","Harare","US$20",3],
+ ["tonight","Sat","19","Dec","Stand-up Christmas Special","Comedy","19:00","Placeholder Grounds, Hillside","Bulawayo","US$10",1],
+ ["tonight","Sat","19","Dec","Amapiano Takeover: Late Edition","Club nights","22:00","Test Lounge, Belgravia","Harare","US$10",6],
+ ["weekend","Sun","20","Dec","Braai & Beats Sunday","Food & braai","12:00","Demo Deck","Bulawayo","US$8",7],
+ ["weekend","Sun","20","Dec","Riverside Acoustic Evening","Music","17:00","Mock River Club","Victoria Falls","Price TBC",2],
+ ["week","Thu","24","Dec","Christmas Eve Carols","Family","18:00","Dummy Arts Centre, Murambi","Mutare","Free",0],
+ ["week","Sat","26","Dec","Boxing Day Braai","Food & braai","12:00","Test Lounge, Belgravia","Harare","US$15",4],
+ ["festive","Sun","27","Dec","Falls Sunset Sessions","Music","16:00","Mock River Club","Victoria Falls","US$25",5],
+ ["festive","Tue","29","Dec","Photography Exhibition Opening","Arts","18:00","Test Lounge, Belgravia","Harare","Free",4],
+ ["nye","Thu","31","Dec","NYE Countdown Party","Club nights","20:00","Sample Hall, Avondale","Harare","US$30",1],
+ ["nye","Thu","31","Dec","NYE Riverside Fireworks","Festivals","19:00","Mock River Club","Victoria Falls","US$40",3],
+ ["nye","Thu","31","Dec","Bulawayo NYE Street Jam","Festivals","18:00","Demo Deck","Bulawayo","Free",6]];
+const T=[["tonight","Tonight","tonight."],["weekend","This weekend","this weekend."],["week","Next 7 days","this week."],["festive","Festive","this festive."],["nye","New Year's Eve","on NYE."]];
+const inc={tonight:["tonight"],weekend:["tonight","weekend"],week:["tonight","weekend","week"],festive:["tonight","weekend","week","festive","nye"],nye:["nye"]};
+let when="weekend";
+const $=id=>document.getElementById(id);
+function tabs(){$("tabs").innerHTML=T.map(([k,l])=>`<a href="#" data-k="${k}"${k==when?' aria-current="page"':""}>${l}</a>`).join("")}
+function render(){
+ const city=$("city").value,cat=$("cat").value,q=$("q").value.trim().toLowerCase();
+ const rows=E.filter(e=>inc[when].includes(e[0])&&(!city||e[8]==city)&&(!cat||e[5]==cat)&&(!q||(e[4]+" "+e[7]+" "+e[8]).toLowerCase().includes(q)));
+ const t=T.find(x=>x[0]==when);$("secTitle").textContent=t[1];$("heroWord").textContent=t[2];
+ $("cnt").textContent=rows.length+(rows.length==1?" event":" events");
+ $("list").innerHTML=rows.length?rows.map((e,i)=>`<a class="row" href="#event"><div class="date"><span class="wd">${e[1]}</span><span class="dd">${e[2]}</span><span class="mo">${e[3]}</span></div><div><h5>${e[4]}</h5><div class="meta1">${e[5]} · ${e[6]}</div><div class="meta2">${e[7]} · ${e[8]} · <b>${e[9]}</b></div></div><div class="thumb art">${poster(e[10],e[4],false)}</div></a>`).join("")
+  :`<div class="empty">Nothing listed for ${t[1].toLowerCase()} here yet.<br><a href="#" data-k="festive">See the festive season →</a></div>`;
+}
+document.addEventListener("click",ev=>{const a=ev.target.closest("[data-k]");if(a){ev.preventDefault();when=a.dataset.k;tabs();render()}});
+["city","cat","q"].forEach(id=>$(id).addEventListener("input",render));
+$("featArt").innerHTML=poster(3,"Homecoming Field Day",false);
+$("evArt").innerHTML=poster(3,"Homecoming Field Day",false);
+$("share").addEventListener("click",()=>{$("toast").hidden=false});
+$("form").addEventListener("submit",ev=>{ev.preventDefault();$("sent").textContent="In the real app you’d now see “Thanks, we’ll check it and WhatsApp you once it’s live.” (Sample: nothing sent.)"});
+tabs();render();
+}
+</script>
