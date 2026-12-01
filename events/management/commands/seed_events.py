@@ -5,6 +5,7 @@ Safe to run more than once: reference data is upserted, and sample events
 
     python manage.py seed_events
     python manage.py seed_events --clear   # only remove the samples
+    python manage.py seed_events --no-samples   # production: cities and categories only
 """
 
 from datetime import datetime, timedelta
@@ -107,9 +108,13 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--clear", action="store_true", help="Only delete sample events, then stop.")
+        parser.add_argument(
+            "--no-samples", action="store_true",
+            help="Create cities and categories only (for a live site). No fake venues or events.",
+        )
 
     @transaction.atomic
-    def handle(self, *args, clear=False, **opts):
+    def handle(self, *args, clear=False, no_samples=False, **opts):
         samples = Event.objects.filter(title__startswith=PREFIX)
         for e in samples.exclude(poster=""):
             delete_renditions(e.poster.name)
@@ -125,6 +130,11 @@ class Command(BaseCommand):
         cats = {}
         for order, (name, slug) in enumerate(CATEGORIES):
             cats[slug], _ = Category.objects.update_or_create(slug=slug, defaults={"name": name, "sort_order": order})
+        if no_samples:
+            self.stdout.write(self.style.SUCCESS(
+                f"Created or updated {len(CITIES)} cities and {len(CATEGORIES)} categories. No sample events."
+            ))
+            return
         venues = [
             Venue.objects.get_or_create(name=name, area=area, city=cities[city])[0] for name, area, city in VENUES
         ]
