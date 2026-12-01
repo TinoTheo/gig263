@@ -45,6 +45,10 @@ All settings come from environment variables (or `.env` locally):
 | `DATABASE_URL` | `sqlite:///…`, `mysql://…` or `postgres://…` | SQLite file |
 | `MEDIA_ROOT` | Where uploaded posters are stored | `./media` |
 
+## Deploying
+
+See [`docs/DEPLOY-PYTHONANYWHERE.md`](docs/DEPLOY-PYTHONANYWHERE.md) for a step-by-step guide to the free PythonAnywhere plan.
+
 ## Running the tests
 
 ```powershell
