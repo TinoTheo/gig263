@@ -8,6 +8,8 @@ Almost every command below runs in a **PythonAnywhere Bash console** (a Linux te
 > - **Free account created before 15 January 2026:** MySQL is still included. Use **Option A**.
 > - **New free account (signed up now):** No MySQL. Use **Option B, SQLite**. That's fine for launch traffic, and the code supports both.
 >
+> **Trai: you're signing up new, so follow Option B.**
+>
 > Free web apps also **switch off after one month unless you extend them**. See [Keeping it running](#keeping-it-running).
 
 ---
@@ -61,7 +63,7 @@ DATABASE_URL=mysql://USERNAME:YOUR_MYSQL_PASSWORD@USERNAME.mysql.pythonanywhere-
 
 ### Option B: SQLite (new free accounts)
 
-Nothing to set up. Leave `DATABASE_URL` out of `.env`, and the site uses `~/gig263/db.sqlite3`. See [Backups](#backups): that one file *is* your database.
+Nothing to set up. Leave `DATABASE_URL` out of `.env`, and the site uses `~/gig263/db.sqlite3`. The settings make simultaneous submissions wait their turn for up to 20 seconds instead of failing with "database is locked". See [Backups](#backups): that one file *is* your database.
 
 ## 4. Create the settings file
 
@@ -160,7 +162,7 @@ It pulls the code, installs requirements, migrates, collects static files, check
 ## Keeping it running
 
 - **Monthly extension:** free web apps switch off after a month unless extended. Log in at least once a month, open the **Web** tab and press the button to run it for another month (it shows the expiry date). Set a phone reminder. If it does switch off, files and data are kept, and extending it brings it back.
-- **Disk space:** the free plan has 512 MB. Check it on the **Files** tab. Each poster is stored as the original upload (up to 5 MB) plus two small copies.
+- **Disk space:** the free plan has 512 MB. Check it on the **Files** tab. Posters are shrunk on upload to at most 1600px (about 200–400 KB each, plus two small copies), so a few hundred events fit comfortably.
 - **CPU:** the free plan has a small daily CPU allowance for consoles. Running `update.sh` is well within it.
 - **Support:** PythonAnywhere no longer gives direct support to free accounts. Their forums and help pages are the place to look.
 
