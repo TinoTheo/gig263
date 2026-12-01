@@ -1,0 +1,26 @@
+{% load static %}<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}{{ SITE_NAME }}: live events in Zimbabwe{% endblock %}</title>
+<meta name="description" content="{% block description %}What's on tonight, this weekend and over the festive season across Zimbabwe: gigs, club nights, festivals, comedy and braais.{% endblock %}">
+<meta name="theme-color" content="#0A0A09">
+<link rel="preload" href="{% static 'fonts/anton-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'fonts/instrument-sans-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+<meta property="og:site_name" content="{{ SITE_NAME }}">
+{% block meta %}<meta property="og:type" content="website">
+<meta property="og:title" content="{{ SITE_NAME }}: live events in Zimbabwe">{% endblock %}
+<script src="{% static 'js/htmx-2.0.4.min.js' %}" defer></script>
+</head>
+<body>
+<header class="hd"><div class="wrap">{% block header %}<a class="logo" href="{% url 'events:feed' %}">{% include "partials/logo.html" %}</a><span class="label" style="color:var(--bone-3)">Zimbabwe</span>{% endblock %}</div></header>
+<main class="wrap">{% block content %}{% endblock %}</main>
+{% include "partials/tabbar.html" %}
+<script>
+// Tab bar "Search" on the feed: just move focus to the box instead of reloading.
+document.addEventListener("click",function(e){var a=e.target.closest("[data-search]"),q=document.getElementById("q");if(a&&q){e.preventDefault();q.scrollIntoView({block:"center"});q.focus()}});
+</script>
+</body>
+</html>

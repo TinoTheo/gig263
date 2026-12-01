@@ -5,6 +5,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.text import slugify
 
@@ -196,7 +197,15 @@ class Event(models.Model):
             self.city_id = self.venue.city_id
         if not self.slug:
             self.slug = self._unique_slug()
+        poster_changed = bool(self.poster) and not getattr(self.poster, "_committed", True)
         super().save(*args, **kwargs)
+        if poster_changed:
+            from .posters import make_renditions
+
+            make_renditions(self.poster.name)
+
+    def get_absolute_url(self):
+        return reverse("events:detail", kwargs={"slug": self.slug})
 
     def _unique_slug(self):
         local_date = timezone.localtime(self.starts_at).date().isoformat()
@@ -221,6 +230,18 @@ class Event(models.Model):
         amount = self.price_min_usd
         text = f"{amount:.0f}" if amount == amount.to_integral() else f"{amount:.2f}"
         return f"US${text}"
+
+    @property
+    def poster_thumb_url(self):
+        from .posters import rendition_url
+
+        return rendition_url(self.poster, "thumb")
+
+    @property
+    def poster_large_url(self):
+        from .posters import rendition_url
+
+        return rendition_url(self.poster, "large")
 
     @property
     def effective_end(self):

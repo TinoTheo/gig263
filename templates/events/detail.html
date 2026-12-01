@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} · {{ start|date:"D j M" }} · {{ SITE_NAME }}{% endblock %}
+{% block description %}{{ start|date:"l j F, H:i" }} at {{ event.venue.name }}, {{ event.city.name }}. {{ event.price_label }}.{% endblock %}
+{% block meta %}<meta property="og:type" content="website">
+<meta property="og:title" content="{{ event.title }}">
+<meta property="og:description" content="{{ start|date:'D j M, H:i' }} · {{ event.venue.name }}, {{ event.city.name }} · {{ event.price_label }}">
+<meta property="og:url" content="{{ url }}">
+{% if og_image %}<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="1000">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
+<link rel="canonical" href="{{ url }}">{% endblock %}
+{% block header %}<a class="lnk label" href="{% url 'events:feed' %}">← All events</a><a class="logo" href="{% url 'events:feed' %}">{% include "partials/logo.html" %}</a>{% endblock %}
+{% block content %}
+<article class="ev-grid">
+  {% if event.poster %}<div class="ev-art"><img src="{{ event.poster_large_url }}" alt="Poster for {{ event.title }}" width="800" height="1000" fetchpriority="high"></div>
+  {% else %}<div class="ev-art none">{{ event.category.name }}</div>{% endif %}
+  <div>
+    <div class="band label"><span>{{ start|date:"D j M" }}</span><span>{{ start|date:"H:i" }}{% if event.ends_at %}–{{ end|date:"H:i" }}{% endif %}</span><span>{{ event.city.name }}</span></div>
+    {% if event.status == "cancelled" %}<p class="cancelled label">This event has been cancelled</p>{% endif %}
+    <div class="ev-b"><div class="label accent">{{ event.category.name }}</div><h1>{{ event.title }}</h1></div>
+    <div class="grid3">
+      <div><div class="k label">When</div><div class="v">{{ start|date:"D j M" }}<small>{{ start|date:"H:i" }}{% if event.ends_at %} – {{ end|date:"H:i" }}{% endif %}</small></div></div>
+      <div><div class="k label">Where</div><div class="v">{{ event.venue.name }}<small>{% if event.venue.area %}{{ event.venue.area }}, {% endif %}{{ event.city.name }}</small></div></div>
+      <div><div class="k label">Entry</div><div class="v">{{ event.price_label }}{% if event.price_note %}<small>{{ event.price_note }}</small>{% endif %}</div></div>
+    </div>
+    <div class="acts">
+      <a class="btn pri" href="{{ whatsapp_url }}" target="_blank" rel="noopener">Share on WhatsApp <span aria-hidden="true">↗</span></a>
+      {% if event.tickets_url %}<a class="btn" href="{{ event.tickets_url }}" target="_blank" rel="noopener nofollow">Get tickets <span aria-hidden="true">↗</span></a>{% endif %}
+      <a class="btn half" href="{{ directions_url }}" target="_blank" rel="noopener">Directions <span aria-hidden="true">↗</span></a>
+      <a class="btn half" href="{% url 'events:ics' event.slug %}">Calendar <span aria-hidden="true">+</span></a>
+      <a class="btn sm" href="{{ gcal_url }}" target="_blank" rel="noopener" style="border-color:var(--line)">Add to Google Calendar <span aria-hidden="true">↗</span></a>
+    </div>
+    {% if event.description %}<div class="desc">{{ event.description }}</div>{% endif %}
+    {% if event.organiser %}<div class="org">Listed by <b>{{ event.organiser.name }}</b>{% if event.organiser.verified %} · Verified{% endif %}{% if event.organiser.instagram %} · <a class="accent" href="https://instagram.com/{{ event.organiser.instagram }}" target="_blank" rel="noopener">@{{ event.organiser.instagram }}</a>{% endif %}</div>{% endif %}
+  </div>
+</article>
+{% endblock %}

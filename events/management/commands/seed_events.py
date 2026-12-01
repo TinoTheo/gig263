@@ -10,11 +10,16 @@ Safe to run more than once: reference data is upserted, and sample events
 from datetime import datetime, timedelta
 from decimal import Decimal
 
+import io
+import random
+
+from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 
 from events.models import Category, City, Event, Organiser, Venue
+from events.posters import delete_renditions
 
 PREFIX = "[SAMPLE] "
 
@@ -59,6 +64,44 @@ EVENTS = [
 ]
 
 
+PALETTES = [("#1d3b2a", "#e8c547"), ("#3b0f2e", "#ff9fd2"), ("#0b2a4a", "#7fd1ff"), ("#4a1a06", "#ffb26b"),
+            ("#151515", "#f4ede0"), ("#2c1d4f", "#c9b6ff"), ("#08332f", "#5ff2c6"), ("#3a2a05", "#ffd84a")]
+
+
+def sample_poster(i: int) -> ContentFile:
+    """An abstract placeholder poster stamped SAMPLE, so the feed can be judged with images."""
+    from PIL import Image, ImageDraw
+
+    bg, fg = PALETTES[i % len(PALETTES)]
+    rnd = random.Random(i)
+    img = Image.new("RGB", (800, 1000), bg)
+    d = ImageDraw.Draw(img)
+    kind = i % 4
+    if kind == 0:
+        for k in range(7):
+            r = 80 + k * 55
+            cx, cy = 300 + rnd.randint(0, 200), 380 + rnd.randint(0, 120)
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=fg, width=10 + rnd.randint(0, 14))
+    elif kind == 1:
+        for k in range(14):
+            top = 120 + rnd.randint(0, 500)
+            d.rectangle([k * 58, top, k * 58 + 38, 1000], fill=fg if rnd.random() > 0.4 else "#000000")
+    elif kind == 2:
+        d.ellipse([170, 200, 630, 660], fill=fg)
+        for k in range(7):
+            d.rectangle([0, 450 + k * 36, 800, 450 + k * 36 + 14], fill=bg)
+    else:
+        for x in range(8):
+            for y in range(10):
+                if rnd.random() > 0.45:
+                    d.rectangle([x * 100 + 14, y * 100 + 14, x * 100 + 86, y * 100 + 86], fill=fg)
+    d.rectangle([0, 900, 800, 1000], fill=bg)
+    d.text((40, 930), "SAMPLE POSTER", fill=fg, font_size=40)
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=82)
+    return ContentFile(buf.getvalue(), name=f"sample-{i:02d}.jpg")
+
+
 class Command(BaseCommand):
     help = "Create cities, categories and ~20 clearly fake sample events (December 2026)."
 
@@ -67,7 +110,11 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, clear=False, **opts):
-        deleted, _ = Event.objects.filter(title__startswith=PREFIX).delete()
+        samples = Event.objects.filter(title__startswith=PREFIX)
+        for e in samples.exclude(poster=""):
+            delete_renditions(e.poster.name)
+            e.poster.delete(save=False)
+        deleted, _ = samples.delete()
         if clear:
             self.stdout.write(self.style.SUCCESS(f"Removed {deleted} sample event(s)."))
             return
@@ -88,7 +135,7 @@ class Command(BaseCommand):
         for i, (title, cat, v, month, day, hour, minute, hours, price) in enumerate(EVENTS):
             year = 2026 if month == 12 else 2027
             starts = timezone.make_aware(datetime(year, month, day, hour, minute))
-            Event.objects.create(
+            event = Event(
                 title=PREFIX + title,
                 category=cats[cat],
                 venue=venues[v],
@@ -105,6 +152,9 @@ class Command(BaseCommand):
                 is_featured=(i == 10),
                 approved_at=timezone.now(),
             )
+            if i % 5 != 4:  # leave a few without posters, as real listings will be
+                event.poster = sample_poster(i)
+            event.save()
 
         self.stdout.write(self.style.SUCCESS(
             f"Seeded {len(CITIES)} cities, {len(CATEGORIES)} categories, {len(VENUES)} venues "

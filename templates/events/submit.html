@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}List your event · {{ SITE_NAME }}{% endblock %}
+{% block header %}<a class="lnk label" href="{% url 'events:feed' %}">← Events</a><a class="logo" href="{% url 'events:feed' %}">{% include "partials/logo.html" %}</a>{% endblock %}
+{% block content %}
+<h1 class="page-h">List your event<em>for free.</em></h1>
+<p class="lead">Two minutes. We check every listing, and it goes live once approved, usually the same day.</p>
+{% if form.non_field_errors %}<div class="form-err">{% for e in form.non_field_errors %}{{ e }} {% endfor %}</div>{% elif form.errors %}<div class="form-err">Please fix the highlighted fields.</div>{% endif %}
+<form method="post" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+  <fieldset class="fs"><legend class="label">01 <span>· The event</span></legend>
+    {% include "events/_field.html" with field=form.title %}
+    {% include "events/_field.html" with field=form.category %}
+    <div class="two">{% include "events/_field.html" with field=form.date %}{% include "events/_field.html" with field=form.start_time %}</div>
+    {% include "events/_field.html" with field=form.end_time %}
+    {% include "events/_field.html" with field=form.poster %}
+    {% include "events/_field.html" with field=form.description %}
+  </fieldset>
+  <fieldset class="fs"><legend class="label">02 <span>· Where</span></legend>
+    {% include "events/_field.html" with field=form.venue %}
+    <div class="two">{% include "events/_field.html" with field=form.area %}{% include "events/_field.html" with field=form.city %}</div>
+    {% include "events/_field.html" with field=form.price %}
+    {% include "events/_field.html" with field=form.tickets_url %}
+  </fieldset>
+  <fieldset class="fs"><legend class="label">03 <span>· You</span></legend>
+    {% include "events/_field.html" with field=form.organiser_name %}
+    {% include "events/_field.html" with field=form.whatsapp %}
+  </fieldset>
+  <div class="trap" aria-hidden="true"><label for="{{ form.website.id_for_label }}">Leave this empty</label>{{ form.website }}</div>
+  <button class="btn pri go" type="submit">Send for approval <span aria-hidden="true">→</span></button>
+  <p class="note">Your WhatsApp number is never shown on the site.</p>
+</form>
+{% endblock %}
