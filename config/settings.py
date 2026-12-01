@@ -105,6 +105,14 @@ DATABASES = {
         conn_max_age=int(os.environ.get("DB_CONN_MAX_AGE", "60")),
     )
 }
+if DATABASES["default"]["ENGINE"] == "django.db.backends.sqlite3":
+    # Two organisers submitting at once shouldn't see "database is locked":
+    # wait up to 20s for the lock, and take the write lock at the start of each
+    # transaction instead of upgrading part-way through (the usual cause of
+    # that error). WAL mode is left off: it needs shared memory, which network
+    # file systems such as PythonAnywhere's may not provide.
+    DATABASES["default"].setdefault("OPTIONS", {}).update({"timeout": 20, "transaction_mode": "IMMEDIATE"})
+    DATABASES["default"]["CONN_MAX_AGE"] = 0
 if DATABASES["default"]["ENGINE"] == "django.db.backends.mysql":
     DATABASES["default"].setdefault("OPTIONS", {}).update(
         {"charset": "utf8mb4", "init_command": "SET sql_mode='STRICT_TRANS_TABLES'"}
