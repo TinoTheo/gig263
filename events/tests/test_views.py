@@ -161,3 +161,43 @@ class ApiTests(TestCase):
         self.assertEqual([r["title"] for r in data["results"]], ["Soon"])
         self.assertEqual(data["results"][0]["city"]["slug"], "harare")
         self.assertIn("starts_at", data["results"][0])
+
+
+class PosterShrinkTests(TestCase):
+    def setUp(self):
+        self.media = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.media, ignore_errors=True)
+
+    def test_large_upload_is_shrunk_and_exif_removed(self):
+        buf = BytesIO()
+        exif = Image.Exif()
+        exif[0x010F] = "PhoneMaker"  # Make
+        Image.new("RGB", (4000, 3000), "#884422").save(buf, "JPEG", quality=100, exif=exif)
+        upload = SimpleUploadedFile("IMG_1234.JPG", buf.getvalue(), content_type="image/jpeg")
+        with override_settings(MEDIA_ROOT=self.media):
+            e = make_event(poster=upload)
+            e.refresh_from_db()
+            self.assertTrue(e.poster.name.endswith(".jpg"))
+            with Image.open(e.poster.path) as img:
+                self.assertEqual(max(img.size), 1600)
+                self.assertEqual(img.size, (1600, 1200))
+                self.assertEqual(len(img.getexif()), 0)
+            self.assertLess(e.poster.size, len(buf.getvalue()))
+
+    def test_transparent_png_is_flattened(self):
+        buf = BytesIO()
+        Image.new("RGBA", (500, 600), (255, 0, 0, 0)).save(buf, "PNG")
+        upload = SimpleUploadedFile("logo.png", buf.getvalue(), content_type="image/png")
+        with override_settings(MEDIA_ROOT=self.media):
+            e = make_event(poster=upload)
+            with Image.open(e.poster.path) as img:
+                self.assertEqual(img.mode, "RGB")
+                # JPEG may shift each channel by a step or two.
+                for got, want in zip(img.getpixel((10, 10)), (10, 10, 9)):
+                    self.assertLessEqual(abs(got - want), 3)
+
+    def test_small_upload_keeps_its_size(self):
+        with override_settings(MEDIA_ROOT=self.media):
+            e = make_event(poster=jpeg(800, 1000))
+            with Image.open(e.poster.path) as img:
+                self.assertEqual(img.size, (800, 1000))

@@ -198,6 +198,11 @@ class Event(models.Model):
         if not self.slug:
             self.slug = self._unique_slug()
         poster_changed = bool(self.poster) and not getattr(self.poster, "_committed", True)
+        if poster_changed:
+            from .posters import shrink_original
+
+            shrunk = shrink_original(self.poster.file)
+            self.poster.save(shrunk.name, shrunk, save=False)
         super().save(*args, **kwargs)
         if poster_changed:
             from .posters import make_renditions
